@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARNPASS - A Modern Password Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Master Password Modal -->
+    <div id="master-password-modal" class="modal">
+        <div class="modal-content">
+            <i class='bx bxs-lock-alt modal-icon'></i>
+            <h2>Enter Master Password</h2>
+            <p id="modal-instructions">Please enter your master password to unlock.</p>
+            <div class="input-group">
+                <input type="password" id="master-password-input" placeholder=" " required>
+                <label for="master-password-input">Master Password</label>
+            </div>
+            <button id="master-password-submit">Unlock</button>
+            <p id="master-password-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="hidden">
+        <header>
+            <nav class="container">
+                <a href="#" class="logo">ARNPASS</a>
+                <div class="nav-actions">
+                    <i class='bx bx-sun' id="theme-toggle"></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="main-content">
+                <div class="form-container">
+                    <button id="toggle-form-btn">
+                        <i class='bx bx-plus-circle'></i> Add New Password
+                    </button>
+                    <div id="add-password-form" class="add-password-card hidden-form">
+                        <h2>Save a New Password</h2>
+                        <div class="input-group">
+                            <input type="text" id="website" required>
+                            <label>Website / App Name</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="username" required>
+                            <label>Username / Email</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="password" required>
+                            <label>Password</label>
+                            <i class='bx bxs-hide' id="toggle-password-visibility"></i>
+                        </div>
+                        <button id="generate-password-btn">
+                            <i class='bx bx-key'></i> Generate Strong Password
+                        </button>
+                        <button id="save-password">Save Securely</button>
+                    </div>
+                </div>
+
+                <div class="passwords-container">
+                    <h2>Your Saved Passwords</h2>
+                    <div class="search-container">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="search-bar" placeholder="Search by name or username...">
+                    </div>
+                    <div id="passwords-list">
+                        <!-- Password cards will be injected here -->
+                    </div>
+                     <div id="empty-state" class="hidden">
+                        <i class='bx bxs-key'></i>
+                        <p>No passwords saved yet. Click "Add New Password" to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
